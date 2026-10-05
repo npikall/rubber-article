@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+name: Publish to Typst Universe fork
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install just
+        uses: taiki-e/install-action@ab49d3c64680143e184118bed66a46419fc15519 # v2.90.5
+        with:
+          tool: just
+
+      - name: Setup gotpm
+        uses: npikall/gotpm@d7f66f56bbd0f55da672090142cd189f07018959 # v0.9.0
+        with:
+          version: v0.9.0
+
+      # runs the pre-publish hook (`just thumbnail`), commits the package to the
+      # `<name>-<version>` branch of the fork and pushes it
+      - name: Publish
+        uses: npikall/gotpm/publish@d7f66f56bbd0f55da672090142cd189f07018959 # v0.9.0
+        with:
+          token: ${{ secrets.REGISTRY_TOKEN }}
+          fork: npikall/typst-packages
