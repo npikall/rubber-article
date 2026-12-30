@@ -12,7 +12,7 @@ Report bugs at [`github.com/npikall/rubber-article`][repo].
 
 If you are reporting a bug, please include:
 
-- Your operating system name and version. (run `just info`)
+- Your operating system name and version.
 - Any details about your local setup that might be helpful in troubleshooting.
 - Detailed steps to reproduce the bug.
 
@@ -67,10 +67,9 @@ Ready to contribute? Here's how to set up `rubber-article` for local development
 6. When you're done making changes, check that your changes are formatted correctly and the tests are passing
 
    ```sh
-   just test-all
+   just test
+   pre-commit run --all-files
    ```
-
-   To get the linter, formatter and the typechecker all you need is [uv].
 
 7. Commit your changes and push your branch to GitHub:
 
@@ -99,7 +98,6 @@ git push
 git push --tags
 ```
 
-[uv]: https://docs.astral.sh/uv/
 [Just]: https://github.com/casey/just
 [repo]: https://github.com/npikall/rubber-article/issues
 [typst]: https://github.com/typst/typst
