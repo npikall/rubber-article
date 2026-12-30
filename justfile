@@ -43,7 +43,7 @@ package target:
     TYPST_PACKAGE_PATH="{{ target }}" gotpm install
 
 # run typst package checker
-check:
+check: thumbnail
     ./scripts/check.sh {{ pkg }} {{ version }}
 
 # run ci suite (test, doc, thumbnail)

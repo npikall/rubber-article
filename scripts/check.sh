@@ -9,7 +9,8 @@ version=${2:?usage: check.sh <package> <version>}
 
 TYPST_PACKAGE_PATH=out gotpm install || exit
 
-# a failed check does not fail the script
 (cd "out/local/$pkg/$version" && typst-package-check check)
+status=$?
 
 rm -rf out/
+exit "$status"

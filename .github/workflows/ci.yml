@@ -41,4 +41,8 @@ jobs:
           version: v0.9.0
 
       - name: Run test suite
-        run: just ci
+        run: |
+          just template
+          just docs
+          just thumbnail
+          just test
