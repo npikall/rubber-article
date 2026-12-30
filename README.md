@@ -38,7 +38,7 @@ The following code snippet shows the minimal example of how to use the template.
 
 To show affiliations and emails, create the authors with the `author` function. You can mix them with plain strings.
 
-```typ
+```typ ignore
 #maketitle(
   title: "The Title of the Paper",
   authors: (
@@ -107,7 +107,7 @@ To install this template locally, follow the steps below:
 
 The template can then be imported with
 
-```typ
+```typ ignore
 #import "@local/rubber-article:0.5.2"
 ```
 
