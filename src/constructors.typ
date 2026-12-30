@@ -10,6 +10,39 @@
 
 #import "dependencies.typ": *
 #import "utils.typ": outlined
+#import "authors.typ": author-name, format-author
+
+/// This function creates an author for the `authors` argument of `maketitle`.
+/// The name, the affiliations and the email are shown below each other. Only the
+/// name is required.
+///
+/// Example usage:
+/// ```typ
+/// #maketitle(
+///   title: "The Title of the Paper",
+///   authors: (
+///     author("John Doe", affiliations: "University XYZ", email: "john@mail.com"),
+///     author("Jane Doe", affiliations: ("Institute A", "Institute B")),
+///   ),
+/// )
+/// ```
+///
+/// -> dictionary
+#let author(
+  /// The name of the author.
+  /// -> string | content
+  name,
+  /// One or more affiliations, each shown on its own line.
+  /// -> none | string | content | array
+  affiliations: (),
+  /// The email of the author. A string is shown in monospace and linked with
+  /// `mailto:`. Content is shown as it is, which allows a custom style:
+  /// ```typ
+  /// author("John Doe", email: link("mailto:john@mail.com")[_john\@mail.com_])
+  /// ```
+  /// -> none | string | content
+  email: none,
+) = (name: name, affiliations: affiliations, email: email)
 
 /// This function will display the frontmatter of the document.
 /// This includes the title, authors, and date.
@@ -28,7 +61,9 @@
   /// The title of the document.
   /// -> string | content
   title: "",
-  /// The authors of the document.
+  /// The authors of the document. Each author is a string, content, or a
+  /// dictionary with the key `name` and the optional keys `affiliations` and
+  /// `email`. The `author` function creates such a dictionary.
   /// -> array
   authors: ("",),
   /// The date of the document.
@@ -44,7 +79,7 @@
   spacing: (above: 60pt, below: 20pt),
 ) = {
   if metadata {
-    set document(author: authors.at(0), title: title)
+    set document(author: author-name(authors.at(0)), title: title)
   }
   let authors-text = for i in range(calc.ceil(authors.len() / 3)) {
     set text(size: 1.1em)
@@ -54,7 +89,7 @@
     pad(top: 0.5em, bottom: 0.5em, x: 2em, grid(
       columns: slice.len() * (1fr,),
       gutter: 1em,
-      ..slice.map(author => align(center, author))
+      ..slice.map(author => align(center, format-author(author)))
     ))
   }
   box(

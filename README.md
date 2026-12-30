@@ -36,6 +36,21 @@ The following code snippet shows the minimal example of how to use the template.
 )
 ```
 
+To show affiliations and emails, create the authors with the `author` function. You can mix them with plain strings.
+
+```typ
+#maketitle(
+  title: "The Title of the Paper",
+  authors: (
+    author("John Doe", affiliations: "University XYZ", email: "john.doe@mail.com"),
+    author("Jane Doe", affiliations: ("Institute A", "Institute B")),
+    "Plain Name",
+  ),
+)
+```
+
+A dictionary with the keys `name`, `affiliations` and `email` works as well.
+
 It shall be noted here, that this is not an exact copy, but rather a very close reinterpretation, since typst is quite different to work with. Additionally some features, that have not been present in the original `article` class, have been added to this template. For example the `header-line` has been added, which in LaTeX would have needed the package `fancyhdr`.
 Also worth a mention is that the default paper size in Typst is the A4 format, while in the original the US Letter format is used.
 
