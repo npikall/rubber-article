@@ -99,11 +99,14 @@ Questions, suggestions and feature requests are always welcome.
 
 ## Local Installation
 
-To install this template locally, follow the steps below:
+To install this template locally, install [gotpm] and run
 
-- Install `Just` task runner
-- Clone the [repository]
-- run `just install`
+```bash
+gotpm install -r github.com/npikall/rubber-article
+```
+
+This installs the newest release. To install your working copy, clone the [repository] and run
+`gotpm install` in it.
 
 The template can then be imported with
 
@@ -111,7 +114,8 @@ The template can then be imported with
 #import "@local/rubber-article:0.5.2"
 ```
 
-To install the package in the preview namespace, run `just install preview` instead.
+To install the package in the preview namespace, add `-n preview` to the command.
 
+[gotpm]: https://github.com/npikall/gotpm
 [guide]: https://github.com/npikall/rubber-article/releases/latest/download/docs.pdf
 [repository]: https://github.com/npikall/rubber-article
