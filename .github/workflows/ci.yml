@@ -41,6 +41,8 @@ jobs:
           version: v0.9.0
 
       - name: Run test suite
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # lifts the rate limit on compiler downloads
         run: |
           just template
           just docs

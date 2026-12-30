@@ -43,6 +43,8 @@ jobs:
           version: v0.9.0
 
       - name: Build release artifacts
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # lifts the rate limit on compiler downloads
         run: just docs thumbnail
 
       - name: Prepare release notes

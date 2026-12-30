@@ -34,6 +34,8 @@ jobs:
       # runs the pre-publish hook (`just thumbnail`), commits the package to the
       # `<name>-<version>` branch of the fork and pushes it
       - name: Publish
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # lifts the rate limit on compiler downloads
         uses: npikall/gotpm/publish@d7f66f56bbd0f55da672090142cd189f07018959 # v0.9.0
         with:
           token: ${{ secrets.REGISTRY_TOKEN }}
