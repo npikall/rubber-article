@@ -37,6 +37,10 @@ MANIFEST
 /**/*_files/
 site/
 
-# Generated artifacts (attached to GitHub releases, never committed)
-thumbnail.png
-docs/docs.pdf
+# Images and PDFs are generated (docs.pdf and thumbnail.png are release artifacts)
+*.pdf
+*.png
+*.jpg
+*.jpeg
+# test reference images must stay tracked
+!tests/**/ref/*.png
