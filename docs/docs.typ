@@ -1,13 +1,13 @@
 #import "@preview/tidy:0.4.3"
 #import "../src/lib.typ"
-#import "@preview/codly:1.3.0": *
-#import "@preview/codly-languages:0.1.8": *
+#import "@preview/codly:2.0.0" as codly
+#import "@preview/codly-languages:0.1.10": *
 #import "@preview/vienna-tech:1.1.0": fancy-latex, fancy-typst
 
 
 #set par(justify: true)
-#show: codly-init.with()
-#codly(languages: codly-languages)
+#show: codly.lang-set_(languages: codly-languages)
+#show raw.where(block: true): codly.new
 
 #show heading.where(level: 1): it => align(center, it)
 
