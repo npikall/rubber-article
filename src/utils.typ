@@ -17,7 +17,7 @@
 }
 
 // Helper function to display the header on odd pages
-#let header-oddPage(header-line-stroke, header-title) = context {
+#let header-odd-page(header-line-stroke, header-title) = context {
   set text(10pt)
   set grid.hline(stroke: header-line-stroke)
   grid(
@@ -31,7 +31,7 @@
 }
 
 // Helper function to display the header on even pages
-#let header-evenPage(header-line-stroke, header-title) = context {
+#let header-even-page(header-line-stroke, header-title) = context {
   set text(10pt)
   set grid.hline(stroke: header-line-stroke)
   grid(
@@ -48,18 +48,18 @@
 #let header-content(
   first-page-header,
   alternating-header,
-  oddPage: header-oddPage,
-  evenPage: header-evenPage,
+  odd-page: header-odd-page,
+  even-page: header-even-page,
 ) = context {
   let current = counter(page).get().first()
 
   if current > first-page-header and calc.rem(current, 2) == 0 {
-    return evenPage
+    return even-page
   } else if current > first-page-header {
     if alternating-header {
-      return oddPage
+      return odd-page
     } else {
-      return evenPage
+      return even-page
     }
   }
 }
