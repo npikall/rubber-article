@@ -18,9 +18,11 @@ docs:
 thumbnail:
     gotpm run compile --creation-timestamp=0 docs/thumbnail.typ thumbnail.png
 
-# compile the template
+# compile the template against the working copy, which may not be published yet
 template:
-    gotpm run compile template/main.typ
+    TYPST_PACKAGE_PATH=out gotpm install --force -n preview
+    TYPST_PACKAGE_PATH=out gotpm run compile template/main.typ
+    rm -rf out/
 
 # run test suite
 test *args:
