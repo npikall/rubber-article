@@ -47,7 +47,7 @@ check:
     ./scripts/check.sh {{ pkg }} {{ version }}
 
 # run ci suite (test, doc, thumbnail)
-ci: test docs thumbnail check
+ci: test template docs thumbnail check
 
 # remove all build and compilation artifacts
 clean:
