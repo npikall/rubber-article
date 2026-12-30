@@ -24,7 +24,7 @@ die() {
 
 command -v jj >/dev/null || die 'jj is not installed'
 ensure_clean || die 'commit your changes first'
-just test check || die 'tests or package check failed'
+just test && just check || die 'tests or package check failed'
 just bump "$target" || exit
 version=$(gotpm bump --show-current) || exit
 just changelog "$version" || exit
