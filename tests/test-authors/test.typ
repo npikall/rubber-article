@@ -5,7 +5,11 @@
 #maketitle(
   title: "Author Constructor",
   authors: (
-    author("John Doe", affiliations: "University XYZ", email: "john.doe@mail.com"),
+    author(
+      "John Doe",
+      affiliations: "University XYZ",
+      email: "john.doe@mail.com",
+    ),
     author("Jane Doe", affiliations: ("Institute A", "Institute B")),
     author("Max Mustermann", email: "max@mail.com"),
     author("Erika Musterfrau"),
@@ -21,6 +25,10 @@
     "Plain Name",
     [Content _Name_],
     (name: "Dictionary Name", affiliations: [Some Lab]),
-    (name: "No Affiliation", affiliations: none, email: link("mailto:no@mail.com")[_custom style_]),
+    (
+      name: "No Affiliation",
+      affiliations: none,
+      email: link("mailto:no@mail.com")[_custom style_],
+    ),
   ),
 )
