@@ -18,7 +18,7 @@
   license = "MIT"
   name = "rubber-article"
   repository = "https://github.com/npikall/rubber-article.git"
-  version = "0.5.2"
+  version = "0.5.3"
 
 [template]
   entrypoint = "main.typ"

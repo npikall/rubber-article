@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 <!-- insertion marker -->
+## [0.5.3](https://github.com/npikall/rubber-article/releases/tag/0.5.3) - 2026-12-30
+
+<small>[Compare with v0.5.2](https://github.com/npikall/rubber-article/compare/v0.5.2...0.5.3)</small>
+
+### Features
+
+- add affiliations and email to authors ([986e2ac](https://github.com/npikall/rubber-article/commit/986e2acb4d65f2af657b97ae6565ae9c802a40a2) by npikall).
+
+### Bug Fixes
+
+- compile the template against the working copy ([ecb3ef2](https://github.com/npikall/rubber-article/commit/ecb3ef2f21abdfa4f8c3c1be10398133637745de) by npikall).
+- stop on a failed package check ([3c29ea3](https://github.com/npikall/rubber-article/commit/3c29ea372a8fbc8f5aeb55c93b8af398ab176605) by npikall).
+- run tests and check as separate recipes ([fe63e38](https://github.com/npikall/rubber-article/commit/fe63e3842a4ef53f7cdd271f544cb98614d3c279) by npikall).
+- resolve typst-package-check diagnostics ([47a2e33](https://github.com/npikall/rubber-article/commit/47a2e33a1e3a1857f6aedfc47955f17bc3a7d30b) by npikall).
+- alignment if no authors are provided ([ae7301e](https://github.com/npikall/rubber-article/commit/ae7301edb9e6817fdfbeb1e9921ba75ba70aa995) by npikall).
+
 ## [0.5.2](https://github.com/npikall/rubber-article/releases/tag/0.5.2) - 2026-03-02
 
 <small>[Compare with v0.5.1](https://github.com/npikall/rubber-article/compare/v0.5.1...0.5.2)</small>

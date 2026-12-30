@@ -5,7 +5,7 @@
 [![Test Status](https://github.com/npikall/rubber-article/actions/workflows/ci.yml/badge.svg)](https://github.com/npikall/rubber-article/actions/workflows/ci.yml)
 [![User Manual](https://img.shields.io/badge/doc-docs.pdf-mediumpurple)](https://github.com/npikall/rubber-article/releases/latest/download/docs.pdf)
 
-<!-- <div align="center">Version 0.5.2</div> -->
+<!-- <div align="center">Version 0.5.3</div> -->
 
 This template is an opinionated reinterpretation of the classic `article` LaTeX class in Typst.
 It is designed to be used for writing articles, papers, and other documents. It is a good
@@ -25,7 +25,7 @@ This will create a new Typst project in the current directory with the `rubber-a
 The following code snippet shows the minimal example of how to use the template.
 
 ```typ
-#import "@preview/rubber-article:0.5.2": *
+#import "@preview/rubber-article:0.5.3": *
 
 #show: article
 
@@ -57,7 +57,7 @@ Also worth a mention is that the default paper size in Typst is the A4 format, w
 In order to recreate the original `article` class, use the following settings.
 
 ```typ
-#import "@preview/rubber-article:0.5.2": *
+#import "@preview/rubber-article:0.5.3": *
 
 #show: article.with(
   page-margins: 1.75in,
@@ -73,7 +73,7 @@ For an indepth look into the functionality checkout the [guide].
 For now here are a few of the most important parameters of the main function.
 
 ```typ
-#import "@preview/rubber-article:0.5.2": *
+#import "@preview/rubber-article:0.5.3": *
 
 #show: article.with(
   cols:2,
@@ -111,7 +111,7 @@ This installs the newest release. To install your working copy, clone the [repos
 The template can then be imported with
 
 ```typ ignore
-#import "@local/rubber-article:0.5.2"
+#import "@local/rubber-article:0.5.3"
 ```
 
 To install the package in the preview namespace, add `-n preview` to the command.
