@@ -96,7 +96,7 @@ The template can then be imported with
 #import "@local/rubber-article:0.5.2"
 ```
 
-To install the package in the preview namespace, run `just install-preview` instead.
+To install the package in the preview namespace, run `just install preview` instead.
 
 [guide]: https://github.com/npikall/rubber-article/releases/latest/download/docs.pdf
 [repository]: https://github.com/npikall/rubber-article
