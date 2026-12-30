@@ -5,6 +5,7 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch: # republishes the current version, to fix review findings
 
 permissions: {}
 
