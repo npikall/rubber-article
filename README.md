@@ -1,7 +1,7 @@
 # The `rubber-article` Package
 
 [![Dynamic TOML Badge](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnpikall%2Frubber-article%2Frefs%2Fheads%2Fmain%2Ftypst.toml&query=%24.package.version&prefix=v&logo=typst&label=template&color=239DAD)](https://typst.app/universe/package/rubber-article)
-[![MIT License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/npikall/rubber-article/blob/main/LICENSE)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Test Status](https://github.com/npikall/rubber-article/actions/workflows/ci.yml/badge.svg)](https://github.com/npikall/rubber-article/actions/workflows/ci.yml)
 [![User Manual](https://img.shields.io/badge/doc-docs.pdf-mediumpurple)](https://github.com/npikall/rubber-article/releases/latest/download/docs.pdf)
 
@@ -42,6 +42,8 @@ Also worth a mention is that the default paper size in Typst is the A4 format, w
 In order to recreate the original `article` class, use the following settings.
 
 ```typ
+#import "@preview/rubber-article:0.5.2": *
+
 #show: article.with(
   page-margins: 1.75in,
   page-paper: "us-letter",
@@ -56,6 +58,8 @@ For an indepth look into the functionality checkout the [guide].
 For now here are a few of the most important parameters of the main function.
 
 ```typ
+#import "@preview/rubber-article:0.5.2": *
+
 #show: article.with(
   cols:2,
   eq-chapterwise:true,
