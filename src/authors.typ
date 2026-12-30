@@ -7,14 +7,22 @@
  * This file contains the internal helpers to display the authors of `maketitle`.
  */
 
-#let author-name(author) = if type(author) == dictionary { author.name } else { author }
+#let author-name(author) = if type(author) == dictionary { author.name } else {
+  author
+}
 
 // Strings and content are shown as they are.
 #let format-author(author) = {
   if type(author) != dictionary { return author }
   let allowed = ("name", "affiliations", "email")
   for key in author.keys() {
-    assert(key in allowed, message: "unknown author key `" + key + "`, expected one of " + repr(allowed))
+    assert(
+      key in allowed,
+      message: "unknown author key `"
+        + key
+        + "`, expected one of "
+        + repr(allowed),
+    )
   }
   assert("name" in author, message: "author dictionary needs a `name` key")
   let affiliations = author.at("affiliations", default: none)
