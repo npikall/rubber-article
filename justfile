@@ -49,6 +49,10 @@ check:
 # run ci suite (test, doc, thumbnail)
 ci: test docs thumbnail check
 
+# remove all build and compilation artifacts
+clean:
+    ./scripts/clean.sh
+
 # update the package version
 bump incr="patch":
     ./scripts/bump.sh {{ incr }}
